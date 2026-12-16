@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "text" : "public class LAUPickerTableView: UIView {",
+    "violation" : {
+      "location" : {
+        "character" : 8,
+        "file" : "Sources\/HorizontalPicker\/LAUPickerTableView.swift",
+        "line" : 35
+      },
+      "reason" : "Class body should span 200 lines or less excluding comments and whitespace: currently spans 274 lines",
+      "ruleDescription" : "Type bodies should not span too many lines",
+      "ruleIdentifier" : "type_body_length",
+      "ruleName" : "Type Body Length",
+      "severity" : "error"
+    }
+  },
+  {
+    "text" : "        enum Content {",
+    "violation" : {
+      "location" : {
+        "character" : 9,
+        "file" : "Sources\/HorizontalPicker\/LAUPickerTableView.swift",
+        "line" : 80
+      },
+      "reason" : "Types should be nested at most 1 level deep",
+      "ruleDescription" : "Types should be nested at most 1 level deep, and functions should be nested at most 2 levels deep.",
+      "ruleIdentifier" : "nesting",
+      "ruleName" : "Nesting",
+      "severity" : "warning"
+    }
+  },
+  {
+    "text" : "}",
+    "violation" : {
+      "location" : {
+        "character" : 1,
+        "file" : "Sources\/HorizontalPicker\/LAUPickerTableView.swift",
+        "line" : 532
+      },
+      "reason" : "File should contain 300 lines or less excluding comments and whitespaces: currently contains 334",
+      "ruleDescription" : "Files should not span too many lines.",
+      "ruleIdentifier" : "file_length",
+      "ruleName" : "File Length",
+      "severity" : "error"
+    }
+  },
+  {
+    "text" : "class LAUPickerViewTests: XCTestCase {",
+    "violation" : {
+      "location" : {
+        "character" : 1,
+        "file" : "Tests\/HorizontalPickerTests\/LAUPickerViewTests.swift",
+        "line" : 87
+      },
+      "reason" : "Class body should span 200 lines or less excluding comments and whitespace: currently spans 311 lines",
+      "ruleDescription" : "Type bodies should not span too many lines",
+      "ruleIdentifier" : "type_body_length",
+      "ruleName" : "Type Body Length",
+      "severity" : "error"
+    }
+  },
+  {
+    "text" : "}",
+    "violation" : {
+      "location" : {
+        "character" : 1,
+        "file" : "Tests\/HorizontalPickerTests\/LAUPickerViewTests.swift",
+        "line" : 545
+      },
+      "reason" : "File should contain 300 lines or less excluding comments and whitespaces: currently contains 365",
+      "ruleDescription" : "Files should not span too many lines.",
+      "ruleIdentifier" : "file_length",
+      "ruleName" : "File Length",
+      "severity" : "error"
+    }
+  }
+]
