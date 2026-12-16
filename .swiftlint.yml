@@ -1,0 +1,3 @@
+parent_config: .swiftlint.practice.yml
+
+custom_rules: {}

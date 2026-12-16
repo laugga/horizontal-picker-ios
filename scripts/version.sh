@@ -1,61 +1,13 @@
 #!/bin/sh
-# version.sh — the lane, version, build number and full version of the build
-# being made from this checkout.
-#
-# Vendored from laugga/ops, share/version/. Edit it there, never in a copy: a
-# copy has to stay byte-identical to ops's for a stale one to be detectable.
-#
-# The rules are CONVENTIONS.md → Versioning, in laugga/ops. This is their one
-# implementation; nothing else in a repository should work out a version.
-# POSIX sh and git only, so every ecosystem can run it.
-#
-#   version.sh [-C <dir>]                    all of it, as KEY=value lines
-#   version.sh [-C <dir>] <field>            one value: lane, version,
-#                                            build-number, full-version, commit
-#   version.sh [-C <dir>] check-deployable   exit 1, saying why, if the tree
-#                                            has uncommitted changes or HEAD
-#                                            isn't pushed — make deploy's guard
-#
-# The KEY=value lines are safe to eval; no value holds anything but
-# [0-9A-Za-z.+-]:
-#
-#   out=$(path/to/version.sh) || exit 1
-#   eval "$out"
-#   echo "$LANE $VERSION $BUILD_NUMBER $FULL_VERSION $COMMIT"
-#
-# What is being built — a tag or a branch — comes from CI when CI says, and
-# from git otherwise. First match wins, tag before branch:
-#
-#   tag      VERSION_TAG; CI_TAG (Xcode Cloud); GITHUB_REF_NAME when
-#            GITHUB_REF_TYPE=tag (GitHub Actions)
-#   branch   VERSION_BRANCH; CI_PULL_REQUEST_SOURCE_BRANCH, CI_BRANCH (Xcode
-#            Cloud); GITHUB_HEAD_REF, or GITHUB_REF_NAME when
-#            GITHUB_REF_TYPE=branch (GitHub Actions); the checked-out branch
-#   neither  HEAD is detached: a release tag on HEAD if there is one, else a
-#            working build labelled `detached`
-#
-# Also read:
-#
-#   CI_BUILD_NUMBER             Xcode Cloud's counter, used for beta and rc
-#                               only — the builds App Store Connect receives,
-#                               which carry Xcode Cloud's number regardless
-#   VERSION_BUILD_NUMBER        the build number, outright
-#   VERSION_TASK_PREFIXES       task id prefixes looked for in a branch name;
-#                               default "LM OPS"
-#   VERSION_INTEGRATION_BRANCH  the integration line, when it is neither
-#                               `dev` nor the default branch
-#   VERSION_DIRTY_EXCLUDE       colon-separated paths, inside the repository,
-#                               whose changes don't count as uncommitted — the
-#                               files a build writes the version into
+# From laugga/ops-templates: change it there.
 set -eu
 set -f # tag and branch names are never globs
 
 die() { echo "version.sh: $*" >&2; exit 1; }
 matches() { printf '%s\n' "$1" | grep -Eq "$2"; }
 
-# The tags a build can be made from. `alpha` is retired, but the alpha tags
-# already cut are still history a version can be derived from.
 RELEASE_TAG='^[0-9]+\.[0-9]+\.[0-9]+(-(beta|rc)\.[0-9]+)?$'
+# An old alpha tag still gives a version, though no build is made from one.
 HISTORICAL_TAG='^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$'
 FINAL='^[0-9]+\.[0-9]+\.[0-9]+$'
 
@@ -65,16 +17,58 @@ if [ "${1:-}" = -C ]; then
   shift 2
 fi
 case ${1:-} in
-  ''|lane|version|build-number|full-version|commit|check-deployable) ;;
-  *) die "unknown argument '$1' — lane, version, build-number, full-version, commit or check-deployable" ;;
+  ''|lane|version|build-number|full-version|commit|check-deployable|check-release|build-flags|info-plist-write) ;;
+  *) die "unknown argument '$1' — lane, version, build-number, full-version, commit, check-deployable, check-release, build-flags or info-plist-write" ;;
 esac
-git rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "$(pwd) is not a git checkout"
+
+if [ "${1:-}" = info-plist-write ]; then
+  shift
+  info= settings= settings_key=
+  while [ $# -gt 0 ]; do
+    [ $# -ge 2 ] || die "$1 needs a value"
+    case $1 in
+      --info-plist)     info=$2 ;;
+      --settings-plist) settings=$2 ;;
+      --settings-key)   settings_key=$2 ;;
+      *) die "unknown option $1" ;;
+    esac
+    shift 2
+  done
+  [ -n "$info" ] || die "usage: version.sh info-plist-write --info-plist <path> [--settings-plist <path> --settings-key <key>]"
+  [ -f "$info" ] || die "no Info.plist at $info"
+  if [ -n "$settings$settings_key" ]; then
+    [ -n "$settings" ] && [ -n "$settings_key" ] || die "--settings-plist and --settings-key go together"
+    [ -f "$settings" ] || die "no Settings plist at $settings"
+  fi
+  buddy=/usr/libexec/PlistBuddy
+  command -v plutil >/dev/null && [ -x "$buddy" ] || die "needs plutil and $buddy — macOS only"
+  # A tracked file would make the tree dirty, and the next build with it.
+  for f in "$info" "$settings"; do
+    [ -n "$f" ] || continue
+    ! git ls-files --error-unmatch "$f" >/dev/null 2>&1 \
+      || die "$f is tracked by git; info-plist-write writes only a built product"
+  done
+  set -- info-plist-write
+fi
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  case ${1:-} in
+    build-flags) exit 0 ;;
+    info-plist-write) echo "warning: building outside Git. Leaving the version untouched."; exit 0 ;;
+    *) die "$(pwd) is not a git checkout" ;;
+  esac
+fi
+# Before the cd below: the plists are named from where the script was run.
+abs() { (cd "$(dirname "$1")" && printf '%s/%s\n' "$(pwd -P)" "$(basename "$1")"); }
+if [ "${1:-}" = info-plist-write ]; then
+  info=$(abs "$info")
+  shown_settings=$settings
+  [ -z "$settings" ] || settings=$(abs "$settings")
+fi
 cd "$(git rev-parse --show-toplevel)"
 
-# Uncommitted changes to tracked files — what `git describe --dirty` means.
 # Untracked files don't count, or build output nobody ignored would mark every
-# build dirty. The one definition of dirty, for the full version and for
-# make deploy's guard alike.
+# build dirty.
 is_dirty() {
   set --
   old_ifs=$IFS
@@ -88,11 +82,45 @@ is_dirty() {
 
 if [ "${1:-}" = check-deployable ]; then
   ! is_dirty || die "not deploying: uncommitted changes — commit and push them first"
-  b=$(git symbolic-ref -q --short HEAD) || die "not deploying: HEAD is detached — build from a pushed branch"
+  if ! b=$(git symbolic-ref -q --short HEAD); then
+    [ -n "$(git branch -r --contains HEAD)" ] \
+      || die "not deploying: HEAD is detached and its commit is on no pushed branch — push it, or build from a branch"
+    exit 0
+  fi
   git rev-parse -q --verify '@{upstream}' >/dev/null 2>&1 \
     || die "not deploying: $b has no upstream — git push -u origin $b"
   n=$(git rev-list --count '@{upstream}..HEAD')
   [ "$n" = 0 ] || die "not deploying: $n commit(s) on $b not pushed — git push"
+  exit 0
+fi
+
+if [ "${1:-}" = check-release ]; then
+  tag=
+  if [ "${GITHUB_REF_TYPE:-}" = tag ]; then
+    tag=${GITHUB_REF_NAME:-}
+  else
+    for t in $(git tag --points-at HEAD); do
+      if matches "$t" "$FINAL"; then tag=$t; break; fi
+    done
+  fi
+  matches "$tag" "$FINAL" || die "not releasing: HEAD is not a final tag X.Y.Z"
+  commit=$(git rev-parse 'HEAD^{commit}')
+  # A tag CI names may be on another commit than the one checked out.
+  [ "$(git rev-parse -q --verify "refs/tags/$tag^{commit}" 2>/dev/null)" = "$commit" ] \
+    || die "not releasing: tag $tag does not point at HEAD ($commit)"
+  on=
+  for line in $(git for-each-ref --format='%(refname:short)' \
+      refs/remotes/origin/dev 'refs/remotes/origin/release/*'); do
+    case $line in
+      origin/dev) ;;
+      *) matches "$line" '^origin/release/[0-9]+\.[0-9]+\.[0-9]+$' || continue ;;
+    esac
+    if git merge-base --is-ancestor "$commit" "$line"; then
+      on=${line#origin/}
+      break
+    fi
+  done
+  [ -n "$on" ] || die "not releasing: $tag is $commit, on neither dev nor a release/X.Y.Z branch"
   exit 0
 fi
 
@@ -108,9 +136,8 @@ if [ -z "$tag" ]; then
   [ -n "$branch" ] || branch=$(git symbolic-ref -q --short HEAD || true)
 fi
 if [ -z "$tag$branch" ]; then
-  # Detached, and nothing says what is being built. A checked-out release tag
-  # is the one case with a clear answer. The final tag wins, then rc, then
-  # beta: an approved rc's commit carries its final X.Y.Z as well.
+  # The final tag wins, then rc, then beta: an approved rc's commit carries its
+  # final X.Y.Z as well.
   for t in $(git tag --points-at HEAD); do
     matches "$t" "$RELEASE_TAG" || continue
     if matches "$t" "$FINAL"; then tag=$t; break; fi
@@ -121,9 +148,7 @@ if [ -z "$tag$branch" ]; then
   done
 fi
 
-# The nearest release-format tag reachable from HEAD, suffix stripped. Nearest
-# rather than highest, so a line only ever sees its own tags — which is why no
-# tag may sit on a commit two lines share.
+# The nearest tag rather than the highest, so a line only sees its own tags.
 latest_version() {
   excl=
   while :; do
@@ -133,7 +158,6 @@ latest_version() {
   done
 }
 
-# `dev` when the repository has one; its default branch when it doesn't.
 integration_branch() {
   if [ -n "${VERSION_INTEGRATION_BRANCH:-}" ]; then echo "$VERSION_INTEGRATION_BRANCH"; return; fi
   if [ "$branch" = dev ] \
@@ -147,8 +171,6 @@ integration_branch() {
   echo "${d:-main}"
 }
 
-# A working branch's label: the task id in its name — `feature/LM-611-slug` →
-# LM-611 — or, without one, the branch name made safe for a version string.
 label() {
   lower=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
   prefixes=$(printf '%s' "${VERSION_TASK_PREFIXES:-LM OPS}" | tr '[:upper:]' '[:lower:]' \
@@ -163,7 +185,7 @@ label() {
 
 if [ -n "$tag" ]; then
   matches "$tag" "$RELEASE_TAG" \
-    || die "tag '$tag' is not X.Y.Z, X.Y.Z-beta.N or X.Y.Z-rc.N (CONVENTIONS.md → Versioning)"
+    || die "tag '$tag' is not X.Y.Z, X.Y.Z-beta.N or X.Y.Z-rc.N"
   if t_commit=$(git rev-parse -q --verify "refs/tags/$tag^{commit}"); then
     [ "$t_commit" = "$COMMIT" ] || die "building tag $tag, but HEAD is not the commit it points at"
   fi
@@ -222,4 +244,32 @@ case ${1:-} in
   build-number) echo "$BUILD_NUMBER" ;;
   full-version) echo "$FULL_VERSION" ;;
   commit)       echo "$COMMIT" ;;
+  build-flags)
+    # PlatformIO shell-splits build_flags and unescapes it, so these backslashes are
+    # literal. arduino-cli quotes differently: the sketch's build makes its own flags.
+    printf '%s\n' "-DAPP_VERSION=\\\"$FULL_VERSION\\\" -DAPP_BUILD_NUMBER=$BUILD_NUMBER -DAPP_COMMIT=\\\"$COMMIT\\\""
+    ;;
+  info-plist-write)
+    plutil -replace CFBundleShortVersionString -string "$VERSION" "$info"
+    plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$info"
+    plutil -replace OPSReleaseFullVersionString -string "$FULL_VERSION" "$info"
+    plutil -replace OPSBuildGitCommit -string "$COMMIT" "$info"
+    if [ -n "$settings" ]; then
+      shown="$FULL_VERSION ($BUILD_NUMBER)"
+      i=0
+      found=
+      while "$buddy" -c "Print :PreferenceSpecifiers:$i" "$settings" >/dev/null 2>&1; do
+        k=$("$buddy" -c "Print :PreferenceSpecifiers:$i:Key" "$settings" 2>/dev/null || true)
+        if [ "$k" = "$settings_key" ]; then
+          "$buddy" -c "Set :PreferenceSpecifiers:$i:DefaultValue $shown" "$settings" 2>/dev/null \
+            || "$buddy" -c "Add :PreferenceSpecifiers:$i:DefaultValue string $shown" "$settings"
+          found=1
+          break
+        fi
+        i=$((i + 1))
+      done
+      [ -n "$found" ] || die "no PreferenceSpecifiers item with Key '$settings_key' in $shown_settings"
+    fi
+    echo "version.sh: $LANE — $VERSION ($BUILD_NUMBER), $FULL_VERSION"
+    ;;
 esac

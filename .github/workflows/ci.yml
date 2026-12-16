@@ -1,25 +1,10 @@
-# The library's test gate (LM-624).
-#
-# This gates the *package* — the root Makefile's `build` and `test`, on the
-# scheme SwiftPM generates for it.
-#
-# Why GitHub Actions and not Xcode Cloud, which every other Laugga CI uses:
-# Xcode Cloud needs an app or framework target in an Xcode project, and a
-# SwiftPM package has neither — opening Package.swift in Xcode reports "no apps
-# or frameworks". See AGENTS.md → Gotchas, and OPS-25 for the rule this follows.
-#
-# Why macOS and not ubuntu, which would be ten times cheaper: the library is
-# UIKit-only, so it does not build on Linux at all. Same reason the Makefile
-# wraps xcodebuild rather than `swift build`.
-
+# From laugga/ops-templates: change it there.
 name: CI
 
 on:
   pull_request:
     branches: [main, dev]
 
-# A new push supersedes the run in flight. macOS minutes bill at 10x on a
-# private repository, so don't pay for a result nobody will read.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -33,21 +18,39 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 30
 
+    env:
+      DEPENDENCIES_TOKEN: ${{ secrets.DEPENDENCIES_TOKEN }}
+
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Without origin/dev the baselines check has nothing to compare with, and passes.
+          fetch-depth: 0
 
-      # No credential step: Package.swift declares no dependencies at all, so
-      # there is nothing for SwiftPM to resolve.
+      - name: Credentials for private Laugga dependencies
+        if: env.DEPENDENCIES_TOKEN != ''
+        run: |
+          git config --global \
+            url."https://x-access-token:${DEPENDENCIES_TOKEN}@github.com/laugga/".insteadOf \
+            "https://github.com/laugga/"
 
-      # Printed before the build so a first failure says which Xcode and which
-      # simulators the runner had, rather than only that xcodebuild exited 1.
+      - name: SwiftLint
+        run: command -v swiftlint >/dev/null || brew install swiftlint
+
       - name: Environment
         run: |
           xcodebuild -version
+          swiftlint version
           xcrun simctl list devices available | grep -E 'iPhone' || true
 
-      - name: make build
-        run: make build
+      - name: make check test
+        run: make check test
 
-      - name: make test
-        run: make test
+      - name: Logs
+        if: failure()
+        run: make logs
+
+      # A self-hosted runner would keep this token in its global git config.
+      - name: Remove the credentials
+        if: always()
+        run: git config --global --unset-all url."https://x-access-token:${DEPENDENCIES_TOKEN}@github.com/laugga/".insteadOf || true

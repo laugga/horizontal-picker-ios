@@ -1,26 +1,21 @@
-// swift-tools-version:5.5
-// The swift-tools-version declares the minimum version of Swift required to build this package.
-
+// swift-tools-version:5.9
 import PackageDescription
 
 let package = Package(
     name: "HorizontalPicker",
     platforms: [
-        .iOS(.v13)
+        .iOS(.v17),
     ],
     products: [
-        .library(
-            name: "HorizontalPicker",
-            targets: ["HorizontalPicker"])
+        .library(name: "HorizontalPicker", targets: ["HorizontalPicker"]),
     ],
     targets: [
         .target(
             name: "HorizontalPicker",
             resources: [
-                .copy("Resources/tick.caf")
-            ]),
-        .testTarget(
-            name: "HorizontalPickerTests",
-            dependencies: ["HorizontalPicker"])
+                .copy("Resources/tick.caf"),
+            ]
+        ),
+        .testTarget(name: "HorizontalPickerTests", dependencies: ["HorizontalPicker"]),
     ]
 )

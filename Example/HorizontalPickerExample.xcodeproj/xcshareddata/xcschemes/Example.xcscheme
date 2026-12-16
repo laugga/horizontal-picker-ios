@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2660"
+   LastUpgradeVersion = "2700"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "LM6040000000000000020001"
+               BlueprintIdentifier = "1A0000000000000000000010"
                BuildableName = "HorizontalPickerExample.app"
                BlueprintName = "HorizontalPickerExample"
                ReferencedContainer = "container:HorizontalPickerExample.xcodeproj">
@@ -44,7 +44,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "LM6040000000000000020001"
+            BlueprintIdentifier = "1A0000000000000000000010"
             BuildableName = "HorizontalPickerExample.app"
             BlueprintName = "HorizontalPickerExample"
             ReferencedContainer = "container:HorizontalPickerExample.xcodeproj">
@@ -61,7 +61,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "LM6040000000000000020001"
+            BlueprintIdentifier = "1A0000000000000000000010"
             BuildableName = "HorizontalPickerExample.app"
             BlueprintName = "HorizontalPickerExample"
             ReferencedContainer = "container:HorizontalPickerExample.xcodeproj">
@@ -72,7 +72,7 @@
       buildConfiguration = "Debug">
    </AnalyzeAction>
    <ArchiveAction
-      buildConfiguration = "Release"
+      buildConfiguration = "Debug"
       revealArchiveInOrganizer = "YES">
    </ArchiveAction>
 </Scheme>
