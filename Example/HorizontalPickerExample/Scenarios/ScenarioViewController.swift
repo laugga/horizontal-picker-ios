@@ -32,7 +32,7 @@ class ScenarioViewController: UIViewController {
             stack.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 24),
             stack.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 16),
             stack.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -16),
-            stack.bottomAnchor.constraint(lessThanOrEqualTo: safeArea.bottomAnchor, constant: -24)
+            stack.bottomAnchor.constraint(lessThanOrEqualTo: safeArea.bottomAnchor, constant: -24),
         ])
     }
 

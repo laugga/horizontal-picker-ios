@@ -87,8 +87,9 @@ final class LAUPickerColumnLayout: UICollectionViewLayout {
             return attributes
         }
 
-        contentSize = CGSize(width: (attributes.last?.frame.maxX ?? 0.0) + trailingInset,
-                             height: max(preparedViewportSize.height, 1.0))
+        contentSize = CGSize(
+            width: (attributes.last?.frame.maxX ?? 0.0) + trailingInset,
+            height: max(preparedViewportSize.height, 1.0))
     }
 
     override var collectionViewContentSize: CGSize {
@@ -120,10 +121,11 @@ final class LAUPickerColumnLayout: UICollectionViewLayout {
             return .zero
         }
 
-        return CGRect(x: leadingInset + columnOrigins[column],
-                      y: 0.0,
-                      width: max(columnWidths[column], 1.0),
-                      height: max(viewportSize.height, 1.0))
+        return CGRect(
+            x: leadingInset + columnOrigins[column],
+            y: 0.0,
+            width: max(columnWidths[column], 1.0),
+            height: max(viewportSize.height, 1.0))
     }
 
     // MARK: - Selection
@@ -216,8 +218,10 @@ final class LAUPickerColumnLayout: UICollectionViewLayout {
         return nearest
     }
 
-    override func targetContentOffset(forProposedContentOffset proposedContentOffset: CGPoint,
-                                      withScrollingVelocity velocity: CGPoint) -> CGPoint {
+    override func targetContentOffset(
+        forProposedContentOffset proposedContentOffset: CGPoint,
+        withScrollingVelocity velocity: CGPoint
+    ) -> CGPoint {
         guard !columnWidths.isEmpty else {
             return proposedContentOffset
         }

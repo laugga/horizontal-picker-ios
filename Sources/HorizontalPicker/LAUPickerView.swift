@@ -152,10 +152,11 @@ public class LAUPickerView: UIView {
     private func frameForComponent(_ component: Int) -> CGRect {
         let delegate = layoutDelegate
 
-        return CGRect(x: 0,
-                      y: delegate.pickerView(self, topSpaceForComponent: component),
-                      width: bounds.width,
-                      height: delegate.pickerView(self, heightForComponent: component))
+        return CGRect(
+            x: 0,
+            y: delegate.pickerView(self, topSpaceForComponent: component),
+            width: bounds.width,
+            height: delegate.pickerView(self, heightForComponent: component))
     }
 
     // MARK: - Data
@@ -230,7 +231,8 @@ public class LAUPickerView: UIView {
 
     public func showComponent(_ shownComponent: Int, andHideComponent hiddenComponent: Int, animated: Bool) {
         guard shownComponent >= 0, shownComponent < tables.count,
-              hiddenComponent >= 0, hiddenComponent < tables.count else {
+            hiddenComponent >= 0, hiddenComponent < tables.count
+        else {
             return
         }
 
@@ -259,24 +261,28 @@ public class LAUPickerView: UIView {
             shownTable.transform = CGAffineTransform(scaleX: hiddenAnimationScale, y: hiddenAnimationScale)
                 .translatedBy(x: hiddenAnimationTranslate, y: 0)
 
-            UIView.animate(withDuration: 0.3,
-                           delay: 0.0,
-                           usingSpringWithDamping: 1.0,
-                           initialSpringVelocity: 0.0,
-                           options: [.beginFromCurrentState, .curveEaseInOut],
-                           animations: {
-                shownTable.transform = .identity
-                shownTable.alpha = 1.0
+            UIView.animate(
+                withDuration: 0.3,
+                delay: 0.0,
+                usingSpringWithDamping: 1.0,
+                initialSpringVelocity: 0.0,
+                options: [.beginFromCurrentState, .curveEaseInOut],
+                animations: {
+                    shownTable.transform = .identity
+                    shownTable.alpha = 1.0
 
-                hiddenTable.transform = CGAffineTransform(scaleX: shownAnimationScale / 2.0, y: shownAnimationScale / 2.0)
+                    hiddenTable.transform = CGAffineTransform(
+                        scaleX: shownAnimationScale / 2.0, y: shownAnimationScale / 2.0
+                    )
                     .translatedBy(x: shownAnimationTranslate, y: 0)
-                hiddenTable.alpha = 0.0
-            }, completion: { _ in
-                hiddenTable.transform = .identity
+                    hiddenTable.alpha = 0.0
+                },
+                completion: { _ in
+                    hiddenTable.transform = .identity
 
-                shownTable.hideColumns(true, animated: true)
-                hiddenTable.hideColumns(true, animated: true)
-            })
+                    shownTable.hideColumns(true, animated: true)
+                    hiddenTable.hideColumns(true, animated: true)
+                })
         }
     }
 }
@@ -285,7 +291,8 @@ public class LAUPickerView: UIView {
 
 extension LAUPickerView: LAUPickerTableViewDataSource {
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, numberOfColumnsInComponent component: Int) -> Int {
+    public func pickerTableView(_ pickerTableView: LAUPickerTableView, numberOfColumnsInComponent component: Int) -> Int
+    {
         guard let dataSource = dataSource else {
             return 0
         }
@@ -298,7 +305,9 @@ extension LAUPickerView: LAUPickerTableViewDataSource {
 
 extension LAUPickerView: LAUPickerTableViewDelegate {
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, didHighlightColumn column: Int, inComponent component: Int) {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, didHighlightColumn column: Int, inComponent component: Int
+    ) {
         if soundsEnabled {
             // Play sound when the highlighted column changes
             LAUPickerTableInputSound.shared.play()
@@ -310,29 +319,42 @@ extension LAUPickerView: LAUPickerTableViewDelegate {
         }
     }
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, titleForColumn column: Int, forComponent component: Int) -> String? {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, titleForColumn column: Int, forComponent component: Int
+    ) -> String? {
         return delegate?.pickerView(self, titleForColumn: column, forComponent: component)
     }
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView? {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, viewForColumn column: Int, forComponent component: Int,
+        reusingView view: UIView?
+    ) -> UIView? {
         // Reuse is not passed on: the Objective-C version has always asked the
         // delegate for a fresh view, and the columns are all built up front.
         return delegate?.pickerView(self, viewForColumn: column, forComponent: component, reusingView: nil)
     }
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, didChangeColumn column: Int, inComponent component: Int) {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, didChangeColumn column: Int, inComponent component: Int
+    ) {
         delegate?.pickerView(self, didChangeColumn: column, inComponent: component)
     }
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, didTouchUpColumn column: Int, inComponent component: Int) {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, didTouchUpColumn column: Int, inComponent component: Int
+    ) {
         delegate?.pickerView(self, didTouchUpColumn: column, inComponent: component)
     }
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, didTouchUp touch: UITouch, inComponent component: Int) {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, didTouchUp touch: UITouch, inComponent component: Int
+    ) {
         delegate?.pickerView(self, didTouchUp: touch, inComponent: component)
     }
 
-    public func pickerTableView(_ pickerTableView: LAUPickerTableView, shouldHideUnselectedColumnsInComponent component: Int) -> Bool {
+    public func pickerTableView(
+        _ pickerTableView: LAUPickerTableView, shouldHideUnselectedColumnsInComponent component: Int
+    ) -> Bool {
         return hidesUnselectedColumns
     }
 }

@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// The three selection alignments, switched while the picker is running.
 ///
@@ -30,22 +30,26 @@ final class SelectionAlignmentScenarioViewController: ScenarioViewController {
 
         let control = UISegmentedControl(items: ["Left", "Center", "Right"])
         control.selectedSegmentIndex = LAUPickerSelectionAlignment.center.rawValue
-        control.addAction(UIAction { [weak self, weak control] _ in
-            guard let control = control,
-                  let alignment = LAUPickerSelectionAlignment(rawValue: control.selectedSegmentIndex) else {
-                return
-            }
+        control.addAction(
+            UIAction { [weak self, weak control] _ in
+                guard let control = control,
+                    let alignment = LAUPickerSelectionAlignment(rawValue: control.selectedSegmentIndex)
+                else {
+                    return
+                }
 
-            self?.picker.setSelectionAlignment(alignment, animated: true)
-        }, for: .valueChanged)
+                self?.picker.setSelectionAlignment(alignment, animated: true)
+            }, for: .valueChanged)
 
         add(control)
-        addNote("The selection indicator moves to the edge of the component. Switching is animated, so the columns should slide rather than jump.")
+        addNote(
+            "The selection indicator moves to the edge of the component. Switching is animated, so the columns should slide rather than jump."
+        )
     }
 }
 
 #if DEBUG
-#Preview("Selection alignment") {
-    SelectionAlignmentScenarioViewController()
-}
+    #Preview("Selection alignment") {
+        SelectionAlignmentScenarioViewController()
+    }
 #endif

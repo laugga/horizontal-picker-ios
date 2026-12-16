@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// The same three components shown twice: `LAUPickerView` at the top and the
 /// native `UIPickerView` at the bottom, over the same values.
@@ -17,10 +17,11 @@ import HorizontalPicker
 /// This is the screen the repository's original `LAUPickerViewExample` showed,
 /// rebuilt without the storyboard it used to be laid out in.
 final class NativeComparisonScenarioViewController: ScenarioViewController,
-                                                    LAUPickerViewDelegate,
-                                                    LAUPickerViewDataSource,
-                                                    UIPickerViewDelegate,
-                                                    UIPickerViewDataSource {
+    LAUPickerViewDelegate,
+    LAUPickerViewDataSource,
+    UIPickerViewDelegate,
+    UIPickerViewDataSource
+{
 
     private let horizontalPickerView = LAUPickerView()
 
@@ -38,7 +39,9 @@ final class NativeComparisonScenarioViewController: ScenarioViewController,
 
         add(horizontalPickerView, height: 150.0)
         add(nativePickerView, height: 180.0)
-        addNote("Spinning either picker moves the other. Unselected columns are left visible so the two can be read against each other.")
+        addNote(
+            "Spinning either picker moves the other. Unselected columns are left visible so the two can be read against each other."
+        )
     }
 
     // MARK: - LAUPickerViewDataSource
@@ -109,7 +112,7 @@ final class NativeComparisonScenarioViewController: ScenarioViewController,
 }
 
 #if DEBUG
-#Preview("Native comparison") {
-    NativeComparisonScenarioViewController()
-}
+    #Preview("Native comparison") {
+        NativeComparisonScenarioViewController()
+    }
 #endif

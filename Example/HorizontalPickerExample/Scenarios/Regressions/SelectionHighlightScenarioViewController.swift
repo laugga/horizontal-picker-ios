@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// The state behind LM-601: the selection walked far enough along a component
 /// for its cells to be recycled several times over.
@@ -44,14 +44,16 @@ final class SelectionHighlightScenarioViewController: ScenarioViewController {
             },
             makeButton(title: "Walk to the end") { [weak self] in
                 self?.walkToTheEnd()
-            }
+            },
         ])
         buttons.axis = .horizontal
         buttons.distribution = .fillEqually
         buttons.spacing = 8
 
         add(buttons)
-        addNote("Step the selection along, or walk it the whole way. Every column should be drawn in the same font and at the same size, before, during and after being selected.")
+        addNote(
+            "Step the selection along, or walk it the whole way. Every column should be drawn in the same font and at the same size, before, during and after being selected."
+        )
     }
 
     private func step(by offset: Int) {
@@ -82,7 +84,7 @@ final class SelectionHighlightScenarioViewController: ScenarioViewController {
 }
 
 #if DEBUG
-#Preview("Selection highlight") {
-    SelectionHighlightScenarioViewController()
-}
+    #Preview("Selection highlight") {
+        SelectionHighlightScenarioViewController()
+    }
 #endif

@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// Columns whose widths are nothing like each other.
 ///
@@ -17,7 +17,7 @@ final class VariableWidthScenarioViewController: ScenarioViewController {
     private static let mixedWidths = [
         "1", "22", "333", "4444", "A rather long value", "5", "66",
         "Another long one", "7", "888", "9", "Longest value in the component",
-        "10", "11", "12", "A", "BB", "CCC", "DDDD", "EEEEE"
+        "10", "11", "12", "A", "BB", "CCC", "DDDD", "EEEEE",
     ]
 
     private static let evenWidths = Array(repeating: "000", count: 20)
@@ -36,12 +36,14 @@ final class VariableWidthScenarioViewController: ScenarioViewController {
         picker.hidesUnselectedColumns = false
 
         add(picker, height: source.pickerHeight)
-        addNote("The top component's columns are all different widths; the bottom one's are all the same. Spinning either should leave the selected column centred.")
+        addNote(
+            "The top component's columns are all different widths; the bottom one's are all the same. Spinning either should leave the selected column centred."
+        )
     }
 }
 
 #if DEBUG
-#Preview("Variable width") {
-    VariableWidthScenarioViewController()
-}
+    #Preview("Variable width") {
+        VariableWidthScenarioViewController()
+    }
 #endif

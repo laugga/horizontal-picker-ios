@@ -51,7 +51,9 @@ public protocol LAUPickerViewDelegate: AnyObject {
 
     /// Returns the view to display for a column-component pair, or `nil` to let
     /// the picker build its own label from the title.
-    func pickerView(_ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView?
+    func pickerView(
+        _ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?
+    ) -> UIView?
 
     /// Called when a new, different column has been selected in a component.
     func pickerView(_ pickerView: LAUPickerView, didChangeColumn column: Int, inComponent component: Int)
@@ -63,14 +65,14 @@ public protocol LAUPickerViewDelegate: AnyObject {
     func pickerView(_ pickerView: LAUPickerView, didTouchUp touch: UITouch, inComponent component: Int)
 }
 
-public extension LAUPickerViewDelegate {
+extension LAUPickerViewDelegate {
 
-    func pickerView(_ pickerView: LAUPickerView, accessibilityIdentifierForComponent component: Int) -> String? {
+    public func pickerView(_ pickerView: LAUPickerView, accessibilityIdentifierForComponent component: Int) -> String? {
         return nil
     }
 
     /// Defaults to an equal share of the picker view's height.
-    func pickerView(_ pickerView: LAUPickerView, heightForComponent component: Int) -> CGFloat {
+    public func pickerView(_ pickerView: LAUPickerView, heightForComponent component: Int) -> CGFloat {
         let components = max(pickerView.numberOfComponents, 1)
 
         return (pickerView.bounds.height / CGFloat(components)).rounded(.down)
@@ -78,21 +80,25 @@ public extension LAUPickerViewDelegate {
 
     /// Defaults to the components being stacked top to bottom, each one as tall
     /// as `pickerView(_:heightForComponent:)` says it is.
-    func pickerView(_ pickerView: LAUPickerView, topSpaceForComponent component: Int) -> CGFloat {
+    public func pickerView(_ pickerView: LAUPickerView, topSpaceForComponent component: Int) -> CGFloat {
         return self.pickerView(pickerView, heightForComponent: component) * CGFloat(component)
     }
 
-    func pickerView(_ pickerView: LAUPickerView, titleForColumn column: Int, forComponent component: Int) -> String? {
+    public func pickerView(_ pickerView: LAUPickerView, titleForColumn column: Int, forComponent component: Int)
+        -> String?
+    {
         return nil
     }
 
-    func pickerView(_ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView? {
+    public func pickerView(
+        _ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?
+    ) -> UIView? {
         return nil
     }
 
-    func pickerView(_ pickerView: LAUPickerView, didChangeColumn column: Int, inComponent component: Int) {}
+    public func pickerView(_ pickerView: LAUPickerView, didChangeColumn column: Int, inComponent component: Int) {}
 
-    func pickerView(_ pickerView: LAUPickerView, didTouchUpColumn column: Int, inComponent component: Int) {}
+    public func pickerView(_ pickerView: LAUPickerView, didTouchUpColumn column: Int, inComponent component: Int) {}
 
-    func pickerView(_ pickerView: LAUPickerView, didTouchUp touch: UITouch, inComponent component: Int) {}
+    public func pickerView(_ pickerView: LAUPickerView, didTouchUp touch: UITouch, inComponent component: Int) {}
 }

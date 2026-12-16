@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// `hidesUnselectedColumns`, turned on and off while the picker is running.
 ///
@@ -27,9 +27,10 @@ final class UnselectedColumnsScenarioViewController: ScenarioViewController {
 
         let toggle = UISwitch()
         toggle.isOn = picker.hidesUnselectedColumns
-        toggle.addAction(UIAction { [weak self, weak toggle] _ in
-            self?.picker.hidesUnselectedColumns = toggle?.isOn ?? true
-        }, for: .valueChanged)
+        toggle.addAction(
+            UIAction { [weak self, weak toggle] _ in
+                self?.picker.hidesUnselectedColumns = toggle?.isOn ?? true
+            }, for: .valueChanged)
 
         let label = UILabel()
         label.text = "Hide unselected columns"
@@ -41,12 +42,13 @@ final class UnselectedColumnsScenarioViewController: ScenarioViewController {
         row.alignment = .center
 
         add(row)
-        addNote("With it on, the unselected columns fade out once the picker settles and come back while it is dragged.")
+        addNote(
+            "With it on, the unselected columns fade out once the picker settles and come back while it is dragged.")
     }
 }
 
 #if DEBUG
-#Preview("Unselected columns") {
-    UnselectedColumnsScenarioViewController()
-}
+    #Preview("Unselected columns") {
+        UnselectedColumnsScenarioViewController()
+    }
 #endif

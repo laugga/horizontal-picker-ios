@@ -111,8 +111,9 @@ public class LAUPickerTableView: UIView {
 
         self.component = component
         self.layout = layout
-        self.collectionView = UICollectionView(frame: CGRect(origin: .zero, size: frame.size),
-                                               collectionViewLayout: layout)
+        self.collectionView = UICollectionView(
+            frame: CGRect(origin: .zero, size: frame.size),
+            collectionViewLayout: layout)
 
         super.init(frame: frame)
 
@@ -143,8 +144,9 @@ public class LAUPickerTableView: UIView {
         collectionView.allowsSelection = false
         collectionView.dataSource = self
         collectionView.delegate = self
-        collectionView.register(LAUPickerColumnCell.self,
-                                forCellWithReuseIdentifier: LAUPickerColumnCell.reuseIdentifier)
+        collectionView.register(
+            LAUPickerColumnCell.self,
+            forCellWithReuseIdentifier: LAUPickerColumnCell.reuseIdentifier)
         addSubview(collectionView)
 
         touchRecognizer.addTarget(self, action: #selector(handleTouch(_:)))
@@ -191,8 +193,9 @@ public class LAUPickerTableView: UIView {
         }
 
         if animated {
-            UIView.animate(withDuration: LAUPickerTableView.selectionAlignmentAnimationDuration,
-                           animations: settle)
+            UIView.animate(
+                withDuration: LAUPickerTableView.selectionAlignmentAnimationDuration,
+                animations: settle)
         } else {
             settle()
         }
@@ -237,10 +240,11 @@ public class LAUPickerTableView: UIView {
             // A view the delegate supplies has to be built now rather than when
             // its cell comes round: its width is what the layout places the
             // column at, and only the view itself knows what that is.
-            let suppliedView = delegate.pickerTableView(self,
-                                                        viewForColumn: column,
-                                                        forComponent: component,
-                                                        reusingView: nil)
+            let suppliedView = delegate.pickerTableView(
+                self,
+                viewForColumn: column,
+                forComponent: component,
+                reusingView: nil)
 
             if let suppliedView = suppliedView {
                 if let title = title, let label = suppliedView as? UILabel {
@@ -253,8 +257,9 @@ public class LAUPickerTableView: UIView {
 
             let columnTitle = title ?? ""
 
-            return Column(content: .title(columnTitle),
-                          width: LAUPickerColumnCell.width(forTitle: columnTitle))
+            return Column(
+                content: .title(columnTitle),
+                width: LAUPickerColumnCell.width(forTitle: columnTitle))
         }
     }
 
@@ -345,7 +350,8 @@ public class LAUPickerTableView: UIView {
     private func applyColumnOpacity() {
         for cell in collectionView.visibleCells {
             guard let cell = cell as? LAUPickerColumnCell,
-                  let indexPath = collectionView.indexPath(for: cell) else {
+                let indexPath = collectionView.indexPath(for: cell)
+            else {
                 continue
             }
 
@@ -376,11 +382,12 @@ public class LAUPickerTableView: UIView {
         hiddenColumns = hidden
 
         if animated {
-            UIView.animate(withDuration: LAUPickerTableView.hiddenColumnsAnimationDuration,
-                           delay: 0,
-                           options: [.curveEaseIn],
-                           animations: { self.applyColumnOpacity() },
-                           completion: nil)
+            UIView.animate(
+                withDuration: LAUPickerTableView.hiddenColumnsAnimationDuration,
+                delay: 0,
+                options: [.curveEaseIn],
+                animations: { self.applyColumnOpacity() },
+                completion: nil)
         } else {
             applyColumnOpacity()
         }
@@ -394,11 +401,12 @@ public class LAUPickerTableView: UIView {
             isTouched = true
 
             guard hitsSelectedColumn(recognizer.location(in: self)) else {
-                return // Empty touch down
+                return  // Empty touch down
             }
 
             // A finger resting on the selected column reveals the rest of them.
-            DispatchQueue.main.asyncAfter(deadline: .now() + LAUPickerTableView.showColumnsOnTouchDelay) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + LAUPickerTableView.showColumnsOnTouchDelay) {
+                [weak self] in
                 guard let self = self, self.isTouched else {
                     return
                 }
@@ -449,8 +457,10 @@ public class LAUPickerTableView: UIView {
 
 extension LAUPickerTableView: UIGestureRecognizerDelegate {
 
-    public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
-                                  shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+    public func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+    ) -> Bool {
         // Watching the touches must not stand in the way of the scrolling.
         return true
     }
@@ -464,10 +474,13 @@ extension LAUPickerTableView: UICollectionViewDataSource {
         return columns.count
     }
 
-    public func collectionView(_ collectionView: UICollectionView,
-                               cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let dequeued = collectionView.dequeueReusableCell(withReuseIdentifier: LAUPickerColumnCell.reuseIdentifier,
-                                                          for: indexPath)
+    public func collectionView(
+        _ collectionView: UICollectionView,
+        cellForItemAt indexPath: IndexPath
+    ) -> UICollectionViewCell {
+        let dequeued = collectionView.dequeueReusableCell(
+            withReuseIdentifier: LAUPickerColumnCell.reuseIdentifier,
+            for: indexPath)
 
         guard let cell = dequeued as? LAUPickerColumnCell, columns.indices.contains(indexPath.item) else {
             return dequeued

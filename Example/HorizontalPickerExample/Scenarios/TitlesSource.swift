@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// A data source and delegate over plain titles, which most scenarios need and
 /// only a few go beyond.

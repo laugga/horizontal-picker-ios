@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// The state behind LM-603: a component long enough for its cells to be
 /// recycled, every column of it a view the delegate supplied.
@@ -18,8 +18,9 @@ import HorizontalPicker
 /// Each column is tinted, so a column that has lost its view reads as a gap
 /// rather than as blank space that might just be a wide column.
 final class RecycledColumnViewsScenarioViewController: ScenarioViewController,
-                                                       LAUPickerViewDataSource,
-                                                       LAUPickerViewDelegate {
+    LAUPickerViewDataSource,
+    LAUPickerViewDelegate
+{
 
     private static let columnCount = 200
 
@@ -38,7 +39,9 @@ final class RecycledColumnViewsScenarioViewController: ScenarioViewController,
         picker.hidesUnselectedColumns = false
 
         add(picker, height: Self.componentHeight)
-        addNote("Drag the component forward and back in small steps, several times over. Every column should keep its tinted label — a column that goes blank is LM-603 come back.")
+        addNote(
+            "Drag the component forward and back in small steps, several times over. Every column should keep its tinted label — a column that goes blank is LM-603 come back."
+        )
     }
 
     // MARK: - LAUPickerViewDataSource
@@ -61,7 +64,9 @@ final class RecycledColumnViewsScenarioViewController: ScenarioViewController,
         return String(column)
     }
 
-    func pickerView(_ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView? {
+    func pickerView(
+        _ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?
+    ) -> UIView? {
         // A label, which is what both of the app's call sites hand over, and the
         // shape the bug was reported against.
         let label = UILabel()
@@ -69,10 +74,11 @@ final class RecycledColumnViewsScenarioViewController: ScenarioViewController,
         label.font = .systemFont(ofSize: 20.0, weight: .semibold)
         label.textAlignment = .center
         label.textColor = .white
-        label.backgroundColor = UIColor(hue: CGFloat(column % 20) / 20.0,
-                                        saturation: 0.65,
-                                        brightness: 0.85,
-                                        alpha: 1.0)
+        label.backgroundColor = UIColor(
+            hue: CGFloat(column % 20) / 20.0,
+            saturation: 0.65,
+            brightness: 0.85,
+            alpha: 1.0)
         label.sizeToFit()
         label.bounds.size = CGSize(width: label.bounds.width + 16.0, height: Self.componentHeight)
 
@@ -81,7 +87,7 @@ final class RecycledColumnViewsScenarioViewController: ScenarioViewController,
 }
 
 #if DEBUG
-#Preview("Recycled column views") {
-    RecycledColumnViewsScenarioViewController()
-}
+    #Preview("Recycled column views") {
+        RecycledColumnViewsScenarioViewController()
+    }
 #endif
