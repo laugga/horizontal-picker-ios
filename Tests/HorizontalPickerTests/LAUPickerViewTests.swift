@@ -5,10 +5,9 @@
 //  Copyright © 2022 Luis Laugga. All rights reserved.
 //
 
+import HorizontalPicker
 import UIKit
 import XCTest
-
-import HorizontalPicker
 
 /// A data source and delegate whose rows can be swapped at any point, so the
 /// tests can supply them before and after the picker exists.
@@ -40,7 +39,9 @@ private class PickerSource: LAUPickerViewDataSource, LAUPickerViewDelegate {
     // Declared here rather than only on the subclass below: the delegate methods
     // are protocol requirements with default implementations, so which one runs
     // is settled where the conformance is, not by what a subclass adds later.
-    func pickerView(_ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView? {
+    func pickerView(
+        _ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?
+    ) -> UIView? {
         return nil
     }
 
@@ -53,7 +54,9 @@ private class PickerSource: LAUPickerViewDataSource, LAUPickerViewDelegate {
 /// column views.
 private class ViewSuppliedSource: PickerSource {
 
-    override func pickerView(_ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView? {
+    override func pickerView(
+        _ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?
+    ) -> UIView? {
         let label = UILabel()
         label.text = components[component][column]
         label.sizeToFit()
@@ -353,18 +356,21 @@ class LAUPickerViewTests: XCTestCase {
             pickerView.setSelectionAlignment(.center, animated: false)
             pickerView.selectColumn(column, inComponent: 0, animated: false)
             pickerView.layoutIfNeeded()
-            XCTAssertEqual(try selectedColumnFrame(of: table).midX, table.bounds.midX,
-                           accuracy: 1.5, "centred column \(column)")
+            XCTAssertEqual(
+                try selectedColumnFrame(of: table).midX, table.bounds.midX,
+                accuracy: 1.5, "centred column \(column)")
 
             pickerView.setSelectionAlignment(.left, animated: false)
             pickerView.layoutIfNeeded()
-            XCTAssertEqual(try selectedColumnFrame(of: table).minX, 0.0,
-                           accuracy: 1.5, "left aligned column \(column)")
+            XCTAssertEqual(
+                try selectedColumnFrame(of: table).minX, 0.0,
+                accuracy: 1.5, "left aligned column \(column)")
 
             pickerView.setSelectionAlignment(.right, animated: false)
             pickerView.layoutIfNeeded()
-            XCTAssertEqual(try selectedColumnFrame(of: table).maxX, table.bounds.width,
-                           accuracy: 1.5, "right aligned column \(column)")
+            XCTAssertEqual(
+                try selectedColumnFrame(of: table).maxX, table.bounds.width,
+                accuracy: 1.5, "right aligned column \(column)")
         }
     }
 
@@ -403,7 +409,8 @@ class LAUPickerViewTests: XCTestCase {
 
             for indexPath in collectionView.indexPathsForVisibleItems.sorted() {
                 guard let cell = collectionView.cellForItem(at: indexPath),
-                      let columnView = source.columnViews[indexPath.item] else {
+                    let columnView = source.columnViews[indexPath.item]
+                else {
                     continue
                 }
 

@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// A picker that opens on a column other than the first one in each component.
 ///
@@ -29,7 +29,8 @@ final class InitialSelectionScenarioViewController: ScenarioViewController {
         picker.delegate = source
 
         add(picker, height: source.pickerHeight)
-        addNote("Opens on columns \(Self.initialColumns.map(String.init).joined(separator: ", ")) — f/4, 1/100s, ISO 200.")
+        addNote(
+            "Opens on columns \(Self.initialColumns.map(String.init).joined(separator: ", ")) — f/4, 1/100s, ISO 200.")
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -48,7 +49,7 @@ final class InitialSelectionScenarioViewController: ScenarioViewController {
 }
 
 #if DEBUG
-#Preview("Initial selection") {
-    InitialSelectionScenarioViewController()
-}
+    #Preview("Initial selection") {
+        InitialSelectionScenarioViewController()
+    }
 #endif

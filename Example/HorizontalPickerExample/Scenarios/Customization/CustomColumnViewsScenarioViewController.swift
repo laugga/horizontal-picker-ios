@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// Columns the delegate draws itself, rather than handing over a title for the
 /// picker to draw.
@@ -13,8 +13,9 @@ import HorizontalPicker
 /// is laid out at — so it has to arrive already sized. These are pills wide
 /// enough to show that the layout follows the view rather than the text.
 final class CustomColumnViewsScenarioViewController: ScenarioViewController,
-                                                     LAUPickerViewDataSource,
-                                                     LAUPickerViewDelegate {
+    LAUPickerViewDataSource,
+    LAUPickerViewDelegate
+{
 
     private static let componentHeight: CGFloat = 50.0
 
@@ -30,7 +31,9 @@ final class CustomColumnViewsScenarioViewController: ScenarioViewController,
         picker.hidesUnselectedColumns = false
 
         add(picker, height: Self.componentHeight)
-        addNote("Every column is a view the delegate built — a tinted pill, sized to its own text. The column widths follow the pills, not the titles.")
+        addNote(
+            "Every column is a view the delegate built — a tinted pill, sized to its own text. The column widths follow the pills, not the titles."
+        )
     }
 
     // MARK: - LAUPickerViewDataSource
@@ -49,9 +52,12 @@ final class CustomColumnViewsScenarioViewController: ScenarioViewController,
         return Self.componentHeight
     }
 
-    func pickerView(_ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?) -> UIView? {
-        return makePill(title: titles[column],
-                        tint: column.isMultiple(of: 2) ? .systemIndigo : .systemTeal)
+    func pickerView(
+        _ pickerView: LAUPickerView, viewForColumn column: Int, forComponent component: Int, reusingView view: UIView?
+    ) -> UIView? {
+        return makePill(
+            title: titles[column],
+            tint: column.isMultiple(of: 2) ? .systemIndigo : .systemTeal)
     }
 
     // MARK: - Columns
@@ -80,7 +86,7 @@ final class CustomColumnViewsScenarioViewController: ScenarioViewController,
 }
 
 #if DEBUG
-#Preview("Custom column views") {
-    CustomColumnViewsScenarioViewController()
-}
+    #Preview("Custom column views") {
+        CustomColumnViewsScenarioViewController()
+    }
 #endif

@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// Columns that arrive, change and go away after the picker already exists.
 ///
@@ -34,7 +34,7 @@ final class ReloadDataScenarioViewController: ScenarioViewController {
             },
             makeButton(title: "Clear") { [weak self] in
                 self?.reload(with: [])
-            }
+            },
         ])
         buttons.axis = .horizontal
         buttons.distribution = .fillEqually
@@ -51,7 +51,7 @@ final class ReloadDataScenarioViewController: ScenarioViewController {
 }
 
 #if DEBUG
-#Preview("Reload data") {
-    ReloadDataScenarioViewController()
-}
+    #Preview("Reload data") {
+        ReloadDataScenarioViewController()
+    }
 #endif

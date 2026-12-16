@@ -1,41 +1,16 @@
-# Xcode
-.DS_Store
-project.xcworkspace/
-.xcworkspacedata
-*/build/*
-*.pbxuser
-!default.pbxuser
-*.mode1v3
-!default.mode1v3
-*.mode2v3
-!default.mode2v3
-*.perspectivev3
-!default.perspectivev3
-xcuserdata
-profile
-*.moved-aside
-DerivedData
-.idea/
-*.hmap
-
-#CocoaPods
-Pods
-
-#Other
-*~
-*.swp
-*.swo
-*.cache
-*.in
-build
-configure
-research
-.deps
-
-# Swift Package Manager
 .build/
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+.DS_Store
+
+# Written by Xcode opening Package.swift, and by the Firebase CLI on a failed upload
 .swiftpm/
 Package.resolved
-
-# Firebase CLI
 firebase-debug.log

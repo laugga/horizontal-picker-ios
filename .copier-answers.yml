@@ -1,0 +1,13 @@
+# Written by Copier: change it only through `copier update`.
+_commit: 2.0.2
+_src_path: gh:laugga/ops-templates
+apple_team: JJC3QT2D2L
+builds_on: apple-sdk
+bundle_id: com.laugga.horizontal-picker
+display_name: Horizontal Picker
+firebase_development_app: 1:480717957783:ios:a18bd24238a41a038f97d2
+firebase_development_project: lightmate-development-390f6
+kind: library-swift
+name: HorizontalPicker
+slug: horizontal-picker-ios
+visibility: public

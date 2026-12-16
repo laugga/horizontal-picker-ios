@@ -1,0 +1,2 @@
+// Empty is fine for the simulator; `make archive` and the deploys need the team.
+DEVELOPMENT_TEAM = JJC3QT2D2L

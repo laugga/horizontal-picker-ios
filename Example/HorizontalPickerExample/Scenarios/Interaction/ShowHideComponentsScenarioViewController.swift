@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// `showComponent(_:andHideComponent:animated:)`, the one public method with no
 /// `UIPickerView` counterpart.
@@ -15,8 +15,9 @@ import HorizontalPicker
 /// left open whether this method should stay; this is the screen to judge that
 /// on.
 final class ShowHideComponentsScenarioViewController: ScenarioViewController,
-                                                      LAUPickerViewDataSource,
-                                                      LAUPickerViewDelegate {
+    LAUPickerViewDataSource,
+    LAUPickerViewDelegate
+{
 
     private static let componentHeights: [CGFloat] = [90.0, 50.0]
 
@@ -38,7 +39,7 @@ final class ShowHideComponentsScenarioViewController: ScenarioViewController,
             },
             makeButton(title: "Show ISO speeds") { [weak self] in
                 self?.picker.showComponent(1, andHideComponent: 0, animated: true)
-            }
+            },
         ])
         buttons.axis = .horizontal
         buttons.distribution = .fillEqually
@@ -74,7 +75,7 @@ final class ShowHideComponentsScenarioViewController: ScenarioViewController,
 }
 
 #if DEBUG
-#Preview("Show and hide components") {
-    ShowHideComponentsScenarioViewController()
-}
+    #Preview("Show and hide components") {
+        ShowHideComponentsScenarioViewController()
+    }
 #endif

@@ -1,0 +1,58 @@
+# From laugga/ops-templates: change it there.
+only_rules:
+  - force_cast
+  - force_try
+  - force_unwrapping
+  - custom_rules
+  - file_length
+  - type_body_length
+  - function_body_length
+  - function_parameter_count
+  - cyclomatic_complexity
+  - nesting
+
+file_length:
+  warning: 300
+  error: 300
+  ignore_comment_only_lines: true
+type_body_length:
+  warning: 200
+  error: 200
+function_body_length:
+  warning: 50
+  error: 50
+function_parameter_count:
+  warning: 4
+  error: 4
+cyclomatic_complexity:
+  warning: 10
+  error: 10
+
+# SwiftLint has no rule for blocks nested in blocks. This one counts swift-format's
+# indentation, and matches each step exactly: "4 or more" spaces takes minutes.
+custom_rules:
+  deep_nesting:
+    name: Deep nesting
+    regex: '^( *)(?:\} )?(?:else if|if|else|for|while|switch|do|catch|repeat)\b[^\n]*\n(?:\1 {4}[^\n]*\n|\1(?:\{|case |default:)[^\n]*\n|\n)*?\1 {4}(?:\} )?(?:else if|if|else|for|while|switch|do|catch|repeat)\b[^\n]*\n(?:\1 {8}[^\n]*\n|\1 {4}(?:\{|case |default:)[^\n]*\n|\n)*?\1 {8}(?:\} )?(?:else if|if|else|for|while|switch|do|catch|repeat)\b[^\n]*\n(?:\1 {12}[^\n]*\n|\1 {8}(?:\{|case |default:)[^\n]*\n|\n)*?\1 {12}(?:\} )?(?:else if|if|else|for|while|switch|do|catch|repeat)\b[^\n]*'
+    message: Blocks are nested more than 3 deep
+    severity: error
+
+included:
+  - Sources
+  - Tests
+  - Example
+excluded:
+  - Tests/Lint
+  - "**/.build"
+  - "**/build"
+
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+
+# A scene delegate is named only in the Info.plist, which the analyzer does not
+# read. PreviewProvider is the default, which this list replaces.
+unused_declaration:
+  related_usrs_to_skip:
+    - "s:7SwiftUI15PreviewProviderP"
+    - "c:objc(pl)UIWindowSceneDelegate"

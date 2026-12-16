@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// Five thousand columns in one component.
 ///
@@ -35,7 +35,7 @@ final class LargeDatasetScenarioViewController: ScenarioViewController {
             },
             makeButton(title: "Last") { [weak self] in
                 self?.picker.selectColumn(Self.columnCount - 1, inComponent: 0, animated: true)
-            }
+            },
         ])
         jumpButtons.axis = .horizontal
         jumpButtons.distribution = .fillEqually
@@ -47,7 +47,7 @@ final class LargeDatasetScenarioViewController: ScenarioViewController {
 }
 
 #if DEBUG
-#Preview("Large dataset") {
-    LargeDatasetScenarioViewController()
-}
+    #Preview("Large dataset") {
+        LargeDatasetScenarioViewController()
+    }
 #endif

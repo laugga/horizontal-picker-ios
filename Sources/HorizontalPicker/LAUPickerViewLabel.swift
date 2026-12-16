@@ -1,9 +1,7 @@
-//
 //  LAUPickerViewLabel.swift
 //  HorizontalPicker
 //
 //  Created by Luis Laugga on 15.09.15.
-//
 
 import UIKit
 

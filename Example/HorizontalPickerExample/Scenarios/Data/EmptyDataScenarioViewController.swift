@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// A component with no columns at all, next to one that has them.
 ///
@@ -31,7 +31,9 @@ final class EmptyDataScenarioViewController: ScenarioViewController {
         selectionLabel.textColor = .secondaryLabel
         add(selectionLabel)
 
-        addNote("The first component has no columns. Dragging where it sits should do nothing, and the second component should still work.")
+        addNote(
+            "The first component has no columns. Dragging where it sits should do nothing, and the second component should still work."
+        )
 
         source.onChange = { [weak self] _, _ in
             self?.showSelection()
@@ -49,7 +51,7 @@ final class EmptyDataScenarioViewController: ScenarioViewController {
 }
 
 #if DEBUG
-#Preview("Empty data") {
-    EmptyDataScenarioViewController()
-}
+    #Preview("Empty data") {
+        EmptyDataScenarioViewController()
+    }
 #endif

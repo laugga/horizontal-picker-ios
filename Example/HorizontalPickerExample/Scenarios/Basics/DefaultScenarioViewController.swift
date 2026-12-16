@@ -3,8 +3,8 @@
 //  HorizontalPicker
 //
 
-import UIKit
 import HorizontalPicker
+import UIKit
 
 /// The picker as it comes: three components of titles and nothing else set.
 final class DefaultScenarioViewController: ScenarioViewController {
@@ -44,7 +44,7 @@ final class DefaultScenarioViewController: ScenarioViewController {
 }
 
 #if DEBUG
-#Preview("Default") {
-    DefaultScenarioViewController()
-}
+    #Preview("Default") {
+        DefaultScenarioViewController()
+    }
 #endif
