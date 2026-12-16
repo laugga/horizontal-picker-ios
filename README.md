@@ -15,7 +15,13 @@ column of rows, with the same data source and delegate semantics.
 - Components shown and hidden, animated, and data reloaded at any time
 - An Example app with a scenario for each of these, and one comparing the
   picker with `UIPickerView`
-- Runs on iPhone and iPad, on iOS 17.0 or later, from Swift 5.9 or later
+- Runs on iPhone and iPad (*Requirements*, below)
+
+### Requirements
+
+* iOS 17.0 or later
+* iPhone and iPad
+* Swift 5.9 or later
 
 ## Getting started
 
