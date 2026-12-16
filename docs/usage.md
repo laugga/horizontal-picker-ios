@@ -96,6 +96,3 @@ The *Native Comparison* scenario, which the README shows, puts `LAUPickerView` a
 `UIPickerView` over the same values with the selection linked in both
 directions: spinning a column of the horizontal picker moves the matching row
 of the native one, and spinning a row of the native one moves the column back.
-
-The example consumes the package from the repository root as a *local* Swift
-package, so it always builds the sources in the working tree.
