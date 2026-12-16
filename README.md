@@ -51,4 +51,3 @@ launch the Example app on a simulator.
 - [`docs/usage.md`](docs/usage.md): how an app uses the picker
 - [`AGENTS.md`](AGENTS.md): how to work in this repository, for people and agents
 - [`docs/`](docs): how it is built and released
-- [`LICENSE`](LICENSE): MIT
