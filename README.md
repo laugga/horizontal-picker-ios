@@ -1,11 +1,8 @@
-# HorizontalPicker
+# Horizontal Picker
 
-`LAUPickerView` is a horizontal *spinning-wheel* picker view for iOS.
-
-It is the same idea as `UIPickerView`, but the wheel runs left to right: a
-component is a row of **columns** instead of a column of rows. It follows
-`UIPickerView`'s data source and delegate semantics, so if you have written one
-you have written the other.
+`LAUPickerView` is a horizontal *spinning-wheel* picker view for iOS apps:
+`UIPickerView` on its side, a component a row of **columns** instead of a
+column of rows, with the same data source and delegate semantics.
 
 ![HorizontalPicker example](docs/figures/overview_example_screenshot.png "The Native Comparison scenario: LAUPickerView above, UIPickerView below, over the same values")
 
@@ -13,19 +10,14 @@ you have written the other.
 
 - One or more components, each a row of columns that spins and snaps to the
   selected one, with a click and a haptic as it passes each column
-- Titles from the delegate, or a view of your own for each column
-- The selection on the left, in the centre or on the right
+- Titles from the delegate, or a view of your own for each column, with the
+  selection on the left, in the centre or on the right
 - Components shown and hidden, animated, and data reloaded at any time
 - An Example app with a scenario for each of these, and one comparing the
   picker with `UIPickerView`
+- Runs on iPhone and iPad, on iOS 17.0 or later, from Swift 5.9 or later
 
-## Requirements
-
-* iOS 17.0 or later
-* iPhone and iPad
-* Swift 5.9 or later
-
-## Installation
+## Getting started
 
 Add the package to your `Package.swift`:
 
@@ -45,13 +37,12 @@ Or in Xcode, *File > Add Package Dependencies…* and enter the repository URL.
 Then `import HorizontalPicker`, and follow [`docs/usage.md`](docs/usage.md):
 add the picker, implement its data source and delegate, and drive it.
 
-## Working on it
+To work on it, run `make` to see every command, and `make run` to
+launch the Example app on a simulator.
 
-Run `make` to see every command, `make check test` before each push, and
-`make run` to launch the Example app on a simulator.
-[`AGENTS.md`](AGENTS.md) is how to work in this repository, and
-[`docs/`](docs) how it is built and released.
+## Learn more
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+- [`docs/usage.md`](docs/usage.md): how an app uses the picker
+- [`AGENTS.md`](AGENTS.md): how to work in this repository, for people and agents
+- [`docs/`](docs): how it is built and released
+- [`LICENSE`](LICENSE): MIT
